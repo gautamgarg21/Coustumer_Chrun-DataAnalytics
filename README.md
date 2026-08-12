@@ -1,0 +1,158 @@
+
+ # Customer Churn Prediction Dashboard
+
+## Overview
+
+This project analyzes customer churn patterns and builds machine learning models to identify customers at higher risk of leaving. The goal is to combine SQL analysis, Power BI dashboards, and predictive modeling to help business teams understand churn drivers and prioritize targeted retention actions.
+
+## Business Problem
+
+Customer churn directly affects revenue, customer lifetime value, and retention efficiency. Business teams need to know which customer segments are most likely to churn, what behavioral or service factors are associated with churn, and where retention efforts should be focused. This project turns customer-level service, billing, and behavior data into churn insights, model outputs, and dashboard-ready reporting.
+
+## Dataset
+
+Dataset: Customer Churn Dataset
+Target Variable: `Customer_Status` / Churn indicator
+
+The dataset includes customer demographics, subscription details, service usage, billing information, churn category, churn reason, and customer status.
+
+Key fields include:
+
+* Customer demographics: gender, age, marital status, state
+* Account behavior: tenure, referrals, contract type, payment method
+* Service usage: phone service, internet service, online security, streaming services, unlimited data
+* Billing metrics: monthly charges, total charges, total revenue
+* Churn labels: churn category, churn reason, customer status
+
+## Methodology
+
+* Cleaned and prepared customer-level churn data for analysis and modeling
+* Used SQL to explore customer distribution, churn patterns, null values, revenue contribution, and service-level churn behavior
+* Created cleaned views for Power BI reporting and model-ready datasets
+* Built Power BI dashboards to analyze churn rate, revenue impact, churn reasons, and high-risk customer groups
+* Trained and tuned Logistic Regression and Random Forest models for churn prediction
+* Compared model performance using confusion matrix, precision, recall, F1-score, and accuracy
+* Selected the Tuned Random Forest model based on stronger churn precision, F1-score, and overall classification performance
+
+## SQL Analysis
+
+SQL was used for exploratory data analysis, data cleaning, and dashboard preparation.
+
+Examples of analysis performed:
+
+* Gender distribution
+* Contract type distribution
+* Customer status and revenue distribution
+* State-level customer distribution
+* Null value checks
+* Clean table creation
+* Power BI view creation
+
+The full SQL workflow is available in the `sql/` folder.
+
+## Dashboard Insights
+
+### Churn Analysis Summary
+
+The main Power BI dashboard summarizes customer churn patterns across demographics, billing, contract type, tenure, geography, internet service, and service usage.
+
+![Churn Analysis Summary](Summary.png)
+
+Key findings:
+
+* Month-to-month contract customers showed the highest churn rate.
+* Mailed check users had the highest churn rate by payment method.
+* Fiber optic internet users showed elevated churn risk.
+* Customers above age 50 and customers in specific tenure groups showed stronger churn patterns.
+* Jammu & Kashmir had the highest state-level churn rate in the dashboard analysis.
+
+### Predicted Churner Profile
+
+The prediction dashboard summarizes customer groups predicted to churn based on model output.
+
+![Predicted Churner Profile](Prediction1.png)
+
+Key findings:
+
+* Predicted churners were concentrated in specific age groups and states.
+* Month-to-month contract customers remained a major high-risk segment.
+* Credit card users appeared frequently among predicted churners.
+* Customers with tenure between 6–12 months and above 24 months showed stronger predicted churn concentration.
+
+## Model Development
+
+Two tuned classification models were trained and evaluated:
+
+1. Logistic Regression
+2. Random Forest
+
+Data preprocessing included:
+
+* Dropping unnecessary columns
+* Encoding categorical variables
+* Scaling numerical features
+* Splitting data into training and test sets
+* Applying hyperparameter tuning with GridSearchCV
+
+## Model Evaluation
+
+| Model                     | Accuracy | Churn Precision | Churn Recall | Churn F1-score | Weighted F1-score |
+| ------------------------- | -------: | --------------: | -----------: | -------------: | ----------------: |
+| Tuned Logistic Regression |      79% |             65% |          64% |            65% |               79% |
+| Tuned Random Forest       |      84% |             79% |          65% |            71% |               84% |
+
+**Selected Model:** Tuned Random Forest
+
+The Tuned Random Forest model was selected because it improved overall accuracy from 79% to 84%, increased churn precision from 65% to 79%, and improved churn F1-score from 65% to 71%. This makes the model more useful for identifying high-risk churn customers while reducing unnecessary retention targeting.
+
+## Confusion Matrices
+
+### Tuned Logistic Regression
+
+```text
+[[726 121]
+ [127 228]]
+```
+
+### Tuned Random Forest
+
+```text
+[[785  62]
+ [126 229]]
+```
+
+## Business Impact
+
+This project helps business teams identify high-risk customer segments, understand churn drivers, and prioritize retention actions. The Power BI dashboards reduce time-to-insight by making churn trends, customer segments, and retention drivers easier to monitor. The Tuned Random Forest model provides a stronger churn prediction baseline for targeted retention workflows.
+
+## Tech Stack
+
+Python, Pandas, Scikit-learn, SQL, Power BI, DAX, Power Query, Random Forest, Logistic Regression, GridSearchCV
+
+## Repository Structure
+
+```text
+customer-churn-prediction-dashboard/
+├── Data/
+├── sql/
+├── Customer_Churn_Prediction.ipynb
+├── Power Query Transformations & Measures.pdf
+├── Summary.png
+├── Prediction1.png
+└── README.md
+```
+
+## How to Use
+
+1. Review the SQL files in the `sql/` folder for data exploration, cleaning, and view creation.
+2. Open the Power BI dashboard screenshots to understand churn trends and predicted churner profiles.
+3. Review the notebook `Customer_Churn_Prediction.ipynb` for preprocessing, model training, tuning, and evaluation.
+4. Use the Random Forest model results to identify high-risk customer groups for retention targeting.
+
+## Future Improvements
+
+* Add ROC-AUC and precision-recall curve evaluation
+* Add feature importance or SHAP analysis to explain churn drivers
+* Add dashboard screenshots with clearer business annotations
+* Add model export and scoring pipeline for new customer records
+* Add retention strategy recommendations by customer segment
